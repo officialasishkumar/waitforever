@@ -1,0 +1,12 @@
+from waitforever import scan
+v = lambda s: [(n, r) for _, n, r in scan(s)]
+def test_plain(): assert v("import requests\nrequests.get(u)") == [("requests.get", "missing")]
+def test_set(): assert v("import requests as r\nr.post(u, timeout=5)") == [("requests.post", "set")]
+def test_none(): assert v("from requests import get\nget(u, timeout=None)") == [("requests.get", "none")]
+def test_kwargs(): assert v("import requests\nrequests.get(u, **kw)") == [("requests.get", "unclear")]
+def test_positional(): assert v("from urllib.request import urlopen\nurlopen(u, None, 3)\nurlopen(u)") == [("urllib.request.urlopen", "set"), ("urllib.request.urlopen", "missing")]
+def test_session(): assert v("import requests\nclass A:\n def f(self):\n  self.s = requests.Session()\n  self.s.get(u)") == [("Session.get", "missing")]
+def test_with_session(): assert v("import requests\nwith requests.Session() as s:\n s.get(u, timeout=1)") == [("Session.get", "set")]
+def test_other_objects(): assert v("import requests\nd.get('x')\ncache.get(u)") == []
+def test_default_timeout(): assert v("import socket, requests\nsocket.setdefaulttimeout(3)\nrequests.get(u)") == []
+def test_socket(): assert v("import socket\nsocket.create_connection(a, 3)\nsocket.create_connection(a)") == [("socket.create_connection", "set"), ("socket.create_connection", "missing")]

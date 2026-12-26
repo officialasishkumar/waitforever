@@ -1,0 +1,14 @@
+[project]
+name = "waitforever"
+version = "0.1.0"
+description = "Find network calls without a timeout in Python packages"
+requires-python = ">=3.11"
+dependencies = []
+license = {text = "MIT"}
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

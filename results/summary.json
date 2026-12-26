@@ -1,0 +1,89 @@
+{
+ "packages_read": 4282,
+ "py_files": 185050,
+ "with_calls": 535,
+ "calls": 2124,
+ "verdicts": {
+  "missing": 923,
+  "set": 1106,
+  "unclear": 91,
+  "none": 4
+ },
+ "with_unbounded": 294,
+ "downloads_unbounded": 9023160572,
+ "top500": [
+  29,
+  47
+ ],
+ "top1000": [
+  50,
+  95
+ ],
+ "never_set": 210,
+ "by_call": {
+  "requests.post": [
+   219,
+   585
+  ],
+  "requests.get": [
+   286,
+   554
+  ],
+  "urllib.request.urlopen": [
+   195,
+   343
+  ],
+  "Session.post": [
+   37,
+   118
+  ],
+  "Session.get": [
+   29,
+   101
+  ],
+  "requests.request": [
+   35,
+   87
+  ],
+  "socket.create_connection": [
+   6,
+   80
+  ],
+  "Session.request": [
+   9,
+   63
+  ],
+  "requests.put": [
+   31,
+   42
+  ],
+  "requests.delete": [
+   16,
+   23
+  ],
+  "http.client.HTTPConnection": [
+   6,
+   23
+  ],
+  "http.client.HTTPSConnection": [
+   6,
+   20
+  ],
+  "Session.put": [
+   7,
+   15
+  ],
+  "requests.head": [
+   8,
+   14
+  ],
+  "ftplib.FTP": [
+   10,
+   13
+  ],
+  "Session.delete": [
+   5,
+   11
+  ]
+ }
+}
